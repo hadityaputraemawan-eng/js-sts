@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulangan PPLG 3C</title>
+</head>
+<body>
+<script>
+  const hargabuku = 5000;
+  let jumlahPembeli = parseInt(prompt("Masukkan jumlah pembeli:"));
+  let dataPembeli = [];
+  let totalPendapatan = 0;
+  let pembeliDiskonBesar = 0;
+  let pembeliDiskonKecil = 0;
+  let pembeliTanpaDiskon = 0; 
+
+  function hitungDiskon(jumlahBuku) {
+    if (jumlahBuku > 200) {
+   
+      let diskon100 = 100 * hargabuku * 0.07;
+   
+      let diskon200 = 100 * hargabuku * 0.17;
+    
+      let sisaBuku = jumlahBuku - 200;
+      let diskonSisa = sisaBuku * hargabuku * 0.27;
+      pembeliDiskonBesar++;
+      return diskon100 + diskon200 + diskonSisa;
+    } else if (jumlahBuku > 100) {
+    
+      let diskon100 = 100 * hargabuku * 0.05;
+  
+      let sisaBuku = jumlahBuku - 100;
+      let diskonSisa = sisaBuku * hargabuku * 0.15;
+      pembeliDiskonKecil++;
+      return diskon100 + diskonSisa;
+    } else {
+      pembeliTanpaDiskon++;
+      return 0;
+    }
+  }
+
+  for (let i = 1; i <= jumlahPembeli; i++) {
+    console.log(`\n=== Pembeli ${i} ===`);
+    let jumlahBuku = parseInt(prompt(`Pembeli ke-${i}, berapa buku?`));
+
+    let totalHarga = jumlahBuku * hargabuku;
+    let totalDiskon = hitungDiskon(jumlahBuku);
+    let totalBayar = totalHarga - totalDiskon;
+
+    totalPendapatan += totalBayar;
+
+    dataPembeli.push({
+      pembeliKe: i,
+      jumlahBuku,
+      totalHarga,
+      totalDiskon,
+      totalBayar
+    });
+
+    console.log(`Total Harga  : Rp ${totalHarga}`);
+    console.log(`Total Diskon : Rp ${totalDiskon}`);
+    console.log(`Total Bayar  : Rp ${totalBayar}`);
+  }
+
+  console.log("\n===== TABEL TRANSAKSI =====");
+  console.table(dataPembeli);
+
+  console.log("\n===== REKAPAN =====");
+  console.log(`Total Pendapatan       : Rp ${totalPendapatan}`);
+  console.log(`Rata-rata per Pembeli  : Rp ${totalPendapatan / jumlahPembeli}`);
+  console.log(`Pembeli Diskon Besar   : ${pembeliDiskonBesar}`);
+  console.log(`Pembeli Diskon Kecil   : ${pembeliDiskonKecil}`);
+  console.log(`Pembeli Tanpa Diskon   : ${pembeliTanpaDiskon}`);
+</script>
+</body>
+</html>
